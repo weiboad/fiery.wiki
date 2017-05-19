@@ -1,14 +1,7 @@
 Fiery
 ====== 
 
-![logo](https://img.shields.io/badge/status-alpha-red.svg)
-[![Build Status](https://travis-ci.org/weiboad/fiery.png)](https://travis-ci.org/weiboad/fiery)
-[![License](https://img.shields.io/badge/license-apache2-blue.svg)](LICENSE)
-
-
- Fiery 是一款为PHP性能跟踪监控系统，可以方便的查看线上调用关系，性能，回放请求过程，参数，系统异常统计等
-![showtrace](docs/imgs/showtrace.png)
-
+Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的查看线上调用关系，响应性能，回放请求过程，参数，系统异常、性能统计
 
 ### 特点简介
  * 部署简单方便，所有服务都集成在一个jar包内，除Java Runtime无其他依赖，开箱即用。
