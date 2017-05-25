@@ -27,7 +27,7 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  5. 服务启动后 浏览器访问地址： http://127.0.0.1:9090/ragnar/ 即可
 
 ### PHP项目埋点库埋点介绍
- * [埋点库相关介绍](./ragnarsdk/README.md)
+ * [埋点库相关介绍](https://github.com/weiboad/fiery/blob/master/README_CN.md)
 
 
 ### LogPusher 日志收集及推送服务
