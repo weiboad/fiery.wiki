@@ -16,7 +16,7 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  * 内存: 2G+
  * Java 8 Runtime
 
-### Getting Started
+### 服务端安装步骤
  1. 下载并安装 [Java 8 Runtime](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
  2. 下载Fiery最新的 Fiery [Release page]((https://github.com/weiboad/fiery/releases)) jar包
  3. 在jar所在目录创建文件夹 mkdir logs index db
@@ -35,6 +35,8 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  ```
  nohup java -XX:-MaxFDLimit -Xms128m -Xmx450m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar ragnarserver-0.5.1-SNAPSHOT.jar -type logpush -path [要监控的日志目录] -host 服务器ip及端口[ip:port] -outtime 7 &
  ```
+------
+
 ### 功能界面介绍
 ##### 调用回放
 ![showtrace](https://github.com/weiboad/fiery/blob/master/docs/imgs/showtrace.png)
