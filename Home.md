@@ -1,10 +1,7 @@
 诚挚的邀请您使用及参与
 ====== 
 
-Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的查看线上调用关系，响应性能，回放请求过程，参数，系统异常、性能统计
-
-### 特点简介
- * 部署简单方便，所有服务都集成在一个jar包内，除Java Runtime无其他依赖，开箱即用。
+Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的查看线上调用关系，响应性能，回放请求过程，参数，系统异常、性能统计，部署简单方便，所有服务都集成在一个jar包内，除Java Runtime无其他依赖，开箱即用。
 
 ### 模块及功能
 ![dataflow](https://github.com/weiboad/fiery/blob/master/docs/imgs/dataflow.jpg)
@@ -37,6 +34,7 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  ```
  nohup java -XX:-MaxFDLimit -Xms128m -Xmx450m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar ragnarserver-0.5.1-SNAPSHOT.jar -type logpush -path [ragnarsdklogpath] -host [ip:port] -outtime 7 &
  ```
+![showtrace](https://github.com/weiboad/fiery/blob/master/docs/imgs/showtrace.png)
 
 ## 联系我们
  * WeiboAD ADINF Team
