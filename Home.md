@@ -9,8 +9,9 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  * 日志收集: LogPusher服务负责监控收集埋点库产生的日志更新，并推送到服务端
  * 统计存储服务: Server接收日志，并对日志进行整理、存储、汇总、索引、统计分析功能
  
-### 最低配置
+### 最低配置要求
  * PHP 5.3 or later with bcmath
+ * 目前仅支持64位 UTF8编码PHP项目
  * Linux, OS X 、Windows
  * 内存: 2G+
  * Java 8 Runtime
@@ -23,18 +24,24 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  ```
  nohup java -XX:-MaxFDLimit -Xms3750m -Xmx3750m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar ragnarserver-0.5.1-SNAPSHOT.jar -type server --server.port=9090 &
  ```
- 5. 服务启动后 浏览器访问地址： http://127.0.0.1:9090/ragnar/
+ 5. 服务启动后 浏览器访问地址： http://127.0.0.1:9090/ragnar/ 即可
 
-### Burial SDK
+### PHP项目埋点库埋点介绍
  * [埋点库相关介绍](./ragnarsdk/README.md)
 
 
-### LogPusher
+### LogPusher 日志收集及推送服务
  日志推送服务，可以监控一个目录下所有日志是否有更新，并将内容推送到主服务
  ```
- nohup java -XX:-MaxFDLimit -Xms128m -Xmx450m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar ragnarserver-0.5.1-SNAPSHOT.jar -type logpush -path [ragnarsdklogpath] -host [ip:port] -outtime 7 &
+ nohup java -XX:-MaxFDLimit -Xms128m -Xmx450m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar ragnarserver-0.5.1-SNAPSHOT.jar -type logpush -path [要监控的日志目录] -host 服务器ip及端口[ip:port] -outtime 7 &
  ```
+### 功能界面介绍
+##### 调用回放
 ![showtrace](https://github.com/weiboad/fiery/blob/master/docs/imgs/showtrace.png)
+> * 展示多级API的调用关系，接口性能，响应状态，调用层级，服务器IP，用于查看此次服务质量，响应结果，以及相关参数及日志
+> * 通过这个功能可以对线上所有请求进行回放调用过程方便快速找到接口故障原因（性能问题，逻辑问题等）
+> * 线下线上运行或测试 时出现故障后可直接提供Traceid给研发直接查看原因
+> * 线上故障可在错误提示附带Traceid方便快速查找问题
 
 ## 联系我们
  * WeiboAD ADINF Team
