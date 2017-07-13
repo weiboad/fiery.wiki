@@ -35,6 +35,29 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  ```
  nohup java -XX:-MaxFDLimit -Xms128m -Xmx450m -XX:ReservedCodeCacheSize=240m -XX:+UseCompressedOops -jar logpusher-0.5.1-SNAPSHOT.jar  -path [要监控的日志目录] -host 服务器ip及端口[ip:port] -outtime 7 -threadcount 10 &
  ```
+
+### 参数说明
+ Logpusher
+
+|      参数        |      选项      |   说明    |
+| --------------- |:-------------:| ---------:|
+|-path            | 要监控的日志路径 | 此选项用于logpusher 指向ragnarsdk产生日志目录|
+|-outtime         | 本地日志保存时间| 超时日志会被自动清理 |
+|-pushtype       | 推送类型 http（默认） kafka（用于大流量用户）|日志传输模式|
+|-host            | 127.0.0.1:9090 | 日志收集到后会推送到fiery server,pushtype=http时用的参数|
+|-threadcount     | 推送日志线程数默认8  |越大越快，但是CPU使用会增加|
+|-kafkaserver    | kafka服务器列表如 10.10.1.1:9192,10.10.1.2:9192| kafka broker服务器列表|
+|-kafkatopic    | kafka内的topic如fiery_test|向那个topic推送日志|
+
+Server
+|      参数        |      选项      |   说明    |
+| --------------- |:-------------:| ---------:|
+|--server.port    | fiery 服务监听端口如9090| |
+|--fiery.kafkaenable|true false|是否开启kafka的消费端|
+|--fiery.kafkaserver|10.1.1.1:9191,10.1.1.2:9191|kafka的broker服务器ip:port列表|
+|--fiery.kafkatopic|kafka topic|kafka topic名称|
+|--fiery.kafkagroupid|kafka groupid|消费端groupid|
+
 ------
 
 ### 功能界面介绍
