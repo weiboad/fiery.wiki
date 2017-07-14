@@ -57,7 +57,7 @@ Server(使用命令行参数)
 |--server.port    | fiery 服务监听端口如9090| |
 |--fiery.kafkaenable|true false|是否开启kafka的消费端|
 |--fiery.kafkaserver|10.1.1.1:9191,10.1.1.2:9191|kafka的broker服务器ip:port列表|
-|--fiery.kafkatopic|kafka topic|kafka topic名称|
+|--fiery.kafkatopic|kafka topic|kafka topic名称可以订阅多个，使用英文逗号隔开即可|
 |--fiery.kafkagroupid|kafka groupid|消费端groupid|
 |--fiery.keepdataday|日志及数据保留时间（天）默认五天|统计，日志，排行信息等保存天数|
 
