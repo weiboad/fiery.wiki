@@ -16,7 +16,7 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  * 内存: 2G+
  * Java 8 Runtime
 
-## 安装指引
+## 概念指引
 Ragnar Fiery主要由三个部分组成：
 
  * FierySDK：PHP埋点库（https://github.com/weiboad/fierysdk）
@@ -43,7 +43,8 @@ LogPusher部署在每一台运行集成FierySDK项目的服务器内，主要职
 ### Fiery Server
 主要日志存储索引统计服务，所有日志都会存储索引在这个服务，这个服务目前服务于一个2000w QPS的项目（为了保证质量，接口请求返回都做了记录，每天40G左右的日志）限制服务使用4G内存，实际使用2G左右。可以从Kafka内获取Logpusher日志或使用http推送方式。
 
-### 服务端安装步骤
+## 服务端安装步骤
+
  1. 下载并安装 [Java 8 Runtime](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
  2. 下载Fiery最新的 Fiery [Release page](https://github.com/weiboad/fiery/releases) jar包
  3. 在jar所在目录创建文件夹 mkdir logs index db
