@@ -1,13 +1,7 @@
 诚挚的邀请您使用及参与
 ====== 
 
-Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的查看线上调用关系，响应性能，回放请求过程，参数，系统异常、性能统计，部署简单方便，所有服务都集成在jar包内，除Java Runtime无其他依赖，开箱即用。
-
-### 模块及功能
-![dataflow](https://github.com/weiboad/fiery/blob/master/docs/imgs/dataflow.jpg)
- * 埋点库: RagnarSDK提供PHP侵入式性能埋点库，集成到 项目入口、Curl类及Mysql基础类即可
- * 日志收集: LogPusher服务负责监控收集埋点库产生的日志更新，并推送到服务端
- * 统计存储服务: Server接收日志，并对日志进行整理、存储、汇总、索引、统计分析功能
+Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的查看线上调用关系，响应性能，回放请求过程，参数，系统异常、性能统计，部署简单方便，所有服务都集成在jar包内，除Java Runtime无其他依赖，开箱即用。此项目还有C++11企业版本，但是由于依赖过多暂时并未对外开源。使用Java开源一个针对PHP的服务只是为了方便用户部署。
  
 ### 最低配置要求
  * PHP 5.3 or later with bcmath
@@ -17,6 +11,10 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  * Java 8 Runtime
 
 ## 概念指引
+### 模块及功能
+
+![dataflow](https://github.com/weiboad/fiery/blob/master/docs/imgs/dataflow.jpg)
+
 Ragnar Fiery主要由三个部分组成：
 
  * FierySDK：PHP埋点库（https://github.com/weiboad/fierysdk）
