@@ -16,6 +16,33 @@ Fiery 是一款为PHP提供服务的性能跟踪监控系统，可以方便的�
  * 内存: 2G+
  * Java 8 Runtime
 
+## 安装指引
+Ragnar Fiery主要由三个部分组成：
+
+ * FierySDK：PHP埋点库（https://github.com/weiboad/fierysdk）
+ * Log Pusher：日志收集及推送（https://github.com/weiboad/fiery/logpusher）
+ * Fiery Server：日志存储索引统计及管理界面（https://github.com/weiboad/fiery/server）
+
+ 
+### FierySDK
+FierySDK需要在Nginx引入一个环境变量文件，通过这个文件可以获取一些环境变量，如FierySDK生成日志路径。当前服务器IP等信息。
+  
+FierySDK目前已打包成Composer，使用时使用Composer引入项目。按照集成指引在：
+
+ * 框架入口
+ * CURL基类
+ * Mysql基类
+
+以上类内埋点后即可工作，验证SDK是否工作可以查看Nginx变量内指定的路径内是否有日志产生，如果没有，需要检查目录是否有写入权限。如果仍旧不工作可以在FierySDK的src内RagnarSDK.php的代码内打断点进行原因排查。
+
+> 后期若有精力可以对PHP项目的分级日志，以及一些性能关键函数内进行埋点。
+
+### LogPusher
+LogPusher部署在每一台运行集成FierySDK项目的服务器内，主要职能是收集指定目录内日志内容，通过HTTP或Kafka推送所有日志到Fiery服务，通过这个服务我们才可以将日志传输到存储和分析服务器内。本服务支持多子目录内日志监控，能够定期清理过期日志（outtime参数）。
+
+### Fiery Server
+主要日志存储索引统计服务，所有日志都会存储索引在这个服务，这个服务目前服务于一个2000w QPS的项目（为了保证质量，接口请求返回都做了记录，每天40G左右的日志）限制服务使用4G内存，实际使用2G左右。可以从Kafka内获取Logpusher日志或使用http推送方式。
+
 ### 服务端安装步骤
  1. 下载并安装 [Java 8 Runtime](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
  2. 下载Fiery最新的 Fiery [Release page](https://github.com/weiboad/fiery/releases) jar包
